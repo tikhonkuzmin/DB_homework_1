@@ -1,0 +1,82 @@
+table transaction {
+  transaction_id int pk
+  product_id int
+  customer_id int
+  transaction_date date
+  online_order bool
+  order_status varchar
+  }
+
+table customer{
+  customer_id int pk
+  customer_firstname varchar
+  customer_lastname varchar
+  customer_gender varchar
+  customer_DOB date
+  customer_job varchar
+  cust_wealthsegment varchar
+  cust_deceasedind varchar
+  cust_ownscar varchar
+  cust_address varchar
+  cust_postcode int
+  cust_state varchar
+  cust_country varchar
+  cust_propertyval int
+}
+
+table job{
+  job_title_id int pk
+  job_description varchar
+  job_industry_cat varchar
+}
+
+table job_cat {
+  industry_cat_id int pk
+  industry_cat_description varchar
+}
+
+table product{
+  product_id int pk
+  brand_id varchar
+  product_line_id int
+  product_class_id varchar
+  product_size_id varchar
+  list_price varchar
+  standard_cost varchar
+}
+
+table brand{
+  brand_id int pk
+  brand_description varchar
+}
+
+table product_line{
+  product_line_id int pk
+  product_line_description varchar
+}
+
+table product_class{
+  product_class_id int pk
+  product_class_description varchar
+}
+
+table product_size{
+  product_size_id int pk
+  product_size_description varchar
+}
+
+Ref: "customer"."customer_job" < "job"."job_title_id"
+
+Ref: "job"."job_industry_cat" < "job_cat"."industry_cat_id"
+
+Ref: "customer"."customer_id" < "transaction"."customer_id"
+
+Ref: "product"."product_id" < "transaction"."product_id"
+
+Ref: "brand"."brand_id" < "product"."brand_id"
+
+Ref: "product_line"."product_line_id" < "product"."product_line_id"
+
+Ref: "product_class"."product_class_id" < "product"."product_class_id"
+
+Ref: "product_size"."product_size_id" < "product"."product_size_id"
